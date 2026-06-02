@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1565C0">
+    <title>Sahti - Connexion</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+        }
+        
+        .auth-header {
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+        
+        .auth-content {
+            flex: 1;
+            padding: var(--spacing-md);
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .auth-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .auth-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .auth-form {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: var(--font-size-sm);
+            color: var(--primary);
+            margin-top: calc(var(--spacing-sm) * -1);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+        
+        .auth-footer p {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .social-login {
+            margin-top: var(--spacing-lg);
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            width: 100%;
+            padding: 12px 24px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .social-btn:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+        }
+        
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .user-type-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+            border-radius: var(--border-radius-full);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .user-type-indicator svg {
+            width: 14px;
+            height: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <!-- Header -->
+        <header class="auth-header">
+            <a href="../../index.html" class="back-btn" style="display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 14px;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Retour
+            </a>
+        </header>
+
+        <!-- Content -->
+        <main class="auth-content">
+            <div class="user-type-indicator" id="userTypeIndicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Patient</span>
+            </div>
+
+            <h1 class="auth-title">Bon retour !</h1>
+            <p class="auth-subtitle">Connectez-vous pour acceder a votre espace</p>
+
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="phone">Numero de telephone</label>
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                        </svg>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            class="form-input" 
+                            placeholder="0555 00 00 00"
+                            required
+                            autocomplete="tel"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Mot de passe</label>
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input" 
+                            placeholder="Entrez votre mot de passe"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="input-action toggle-password">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <a href="forgot-password.html" class="forgot-link">Mot de passe oublie ?</a>
+
+                <button type="submit" class="btn btn-primary btn-full btn-lg">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="divider-text">ou continuer avec</div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continuer avec Google
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="auth-footer">
+            <p>Vous n'avez pas de compte ? <a href="register.html">S'inscrire</a></p>
+        </footer>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Recuperer le type d'utilisateur depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const userType = urlParams.get('type') || 'patient';
+            
+            // Mettre a jour l'indicateur
+            const indicator = document.getElementById('userTypeIndicator');
+            if (userType === 'medecin') {
+                indicator.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>Medecin</span>
+                `;
+                indicator.style.background = 'var(--secondary-bg)';
+                indicator.style.color = 'var(--secondary-dark)';
+            }
+            
+            // Gerer la soumission du formulaire
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const phone = document.getElementById('phone').value;
+                const password = document.getElementById('password').value;
+                
+                // Validation basique
+                if (!Utils.isValidPhone(phone)) {
+                    UI.toast('Numero de telephone invalide', 'error');
+                    return;
+                }
+                
+                // Simuler la connexion
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
+                submitBtn.classList.add('btn-loading');
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.classList.remove('btn-loading');
+                    submitBtn.disabled = false;
+                    
+                    // Rediriger selon le type d'utilisateur
+                    if (userType === 'medecin') {
+                        window.location.href = '../medecin/dashboard.html';
+                    } else {
+                        window.location.href = '../patient/home.html';
+                    }
+                }, 1500);
+            });
+            
+            // Formater le numero de telephone en temps reel
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 10) value = value.slice(0, 10);
+                
+                if (value.length >= 4) {
+                    value = value.slice(0, 4) + ' ' + value.slice(4);
+                }
+                if (value.length >= 7) {
+                    value = value.slice(0, 7) + ' ' + value.slice(7);
+                }
+                if (value.length >= 10) {
+                    value = value.slice(0, 10) + ' ' + value.slice(10);
+                }
+                
+                e.target.value = value;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+rules_version = '2';
+
+// SAHTI - Firestore Security Rules
+// patientId / doctorId = IDs documents patients/{id} et doctors/{id} (PAS users.profileId)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function getUserRole() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : null;
+    }
+    
+    function getMyProfileId() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.profileId
+        : null;
+    }
+    
+    function isPatient() {
+      return getUserRole() == 'patient';
+    }
+    
+    function isDoctor() {
+      return getUserRole() == 'doctor';
+    }
+    
+    function isAssistant() {
+      return getUserRole() == 'assistant';
+    }
+
+    function ownsPatientDoc(patientRef) {
+      return patientRef != null && (
+        (
+          exists(/databases/$(database)/documents/patients/$(patientRef))
+          && (
+            get(/databases/$(database)/documents/patients/$(patientRef)).data.userId == request.auth.uid
+            || (
+              request.auth.token.email != null
+              && get(/databases/$(database)/documents/patients/$(patientRef)).data.email == request.auth.token.email
+            )
+          )
+        )
+        || patientRef == getMyProfileId()
+        || patientRef == request.auth.uid
+      );
+    }
+
+    function ownsDoctorDoc(doctorRef) {
+      return doctorRef != null && (
+        (
+          exists(/databases/$(database)/documents/doctors/$(doctorRef))
+          && get(/databases/$(database)/documents/doctors/$(doctorRef)).data.userId == request.auth.uid
+        )
+        || doctorRef == getMyProfileId()
+        || doctorRef == request.auth.uid
+      );
+    }
+
+    function doctorDocExists(doctorDocId) {
+      return doctorDocId != null
+        && exists(/databases/$(database)/documents/doctors/$(doctorDocId));
+    }
+
+    function isAppointmentParticipant(appointmentId) {
+      return exists(/databases/$(database)/documents/appointments/$(appointmentId))
+        && (
+          ownsPatientDoc(get(/databases/$(database)/documents/appointments/$(appointmentId)).data.patientId)
+          || ownsDoctorDoc(get(/databases/$(database)/documents/appointments/$(appointmentId)).data.doctorId)
+        );
+    }
+
+    function canAccessTeleconsultSession(appointmentId) {
+      return isAppointmentParticipant(appointmentId) || isAssistant();
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && isOwner(userId);
+      allow update: if isAuthenticated() && isOwner(userId)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'profileId', 'uid']);
+      allow create: if isAuthenticated() && isOwner(userId);
+      allow delete: if false;
+    }
+
+    match /patients/{patientId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        isDoctor() ||
+        isAssistant()
+      );
+
+      allow update: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        (
+          request.auth.token.email != null
+          && resource.data.email == request.auth.token.email
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['userId', 'firstName', 'lastName', 'updatedAt'])
+        ) ||
+        isAssistant() ||
+        (isDoctor()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hiddenFromDoctorIds', 'updatedAt']))
+      );
+
+      allow create: if isAuthenticated() && (
+        request.resource.data.userId == request.auth.uid ||
+        isAssistant()
+      );
+      allow delete: if isAuthenticated() && isAssistant();
+    }
+
+    match /doctors/{doctorId} {
+      allow read: if isAuthenticated();
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create, delete: if false;
+    }
+
+    match /assistants/{assistantId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        isDoctor()
+      );
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create, delete: if false;
+    }
+
+    match /appointments/{appointmentId} {
+      allow read: if isAuthenticated() && (
+        ownsPatientDoc(resource.data.patientId) ||
+        ownsDoctorDoc(resource.data.doctorId) ||
+        isAssistant()
+      );
+
+      allow create: if isAuthenticated() && (
+        (ownsPatientDoc(request.resource.data.patientId)
+          && doctorDocExists(request.resource.data.doctorId)) ||
+        isAssistant()
+      );
+
+      allow update: if isAuthenticated() && (
+        ownsPatientDoc(resource.data.patientId) ||
+        ownsDoctorDoc(resource.data.doctorId) ||
+        isAssistant()
+      );
+
+      allow delete: if isAuthenticated() && isAssistant();
+    }
+
+    match /documents/{documentId} {
+      allow read: if isAuthenticated() && (
+        ownsPatientDoc(resource.data.patientId) ||
+        ownsDoctorDoc(resource.data.doctorId) ||
+        isAssistant()
+      );
+      allow create: if isAuthenticated() && isDoctor();
+      allow update: if isAuthenticated() && ownsDoctorDoc(resource.data.doctorId);
+      allow delete: if false;
+    }
+
+    match /waitingRoom/{waitingId} {
+      // Pour les lectures par document ID (get) : vérifier patientId/doctorId
+      // Pour les queries en liste (list) : autoriser tout utilisateur authentifié
+      // qui est patient, médecin ou assistant — le filtrage se fait côté client
+      allow read: if isAuthenticated() && (
+        isPatient() ||
+        isDoctor() ||
+        isAssistant()
+      );
+
+      allow create: if isAuthenticated() && (
+        ownsPatientDoc(request.resource.data.patientId) ||
+        isAssistant()
+      );
+
+      allow update: if isAuthenticated() && (
+        ownsDoctorDoc(resource.data.doctorId) ||
+        isAssistant()
+      );
+
+      allow delete: if isAuthenticated() && (
+        ownsDoctorDoc(resource.data.doctorId) ||
+        isAssistant()
+      );
+    }
+
+    match /teleconsultations/{appointmentId} {
+      allow read, write: if isAuthenticated() && canAccessTeleconsultSession(appointmentId);
+    }
+
+    match /teleconsultations/{appointmentId}/{document=**} {
+      allow read, write: if isAuthenticated() && canAccessTeleconsultSession(appointmentId);
+    }
+
+    match /consultations/{consultationId} {
+      allow read: if isAuthenticated() && (
+        ownsPatientDoc(resource.data.patientId) ||
+        ownsDoctorDoc(resource.data.doctorId) ||
+        isAssistant()
+      );
+
+      allow create: if isAuthenticated() && (
+        (isDoctor() && ownsDoctorDoc(request.resource.data.doctorId)) ||
+        isAssistant()
+      );
+
+      allow update: if isAuthenticated() && (
+        ownsDoctorDoc(resource.data.doctorId) ||
+        isAssistant()
+      );
+
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read, update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && isAssistant();
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

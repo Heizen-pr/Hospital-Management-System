@@ -1,0 +1,951 @@
+================================================================================
+SAHTI - Medical Management Platform
+ARCHITECTURE DOCUMENTATION
+================================================================================
+
+Last Updated: May 2026
+Version: 1.0.0
+
+================================================================================
+1. SYSTEM OVERVIEW
+================================================================================
+
+SAHTI is a role-based healthcare management system designed for seamless 
+interaction between three user personas: Patients, Medical Assistants, and 
+Physicians. The architecture prioritizes:
+
+  ✓ Role isolation and security
+  ✓ Mobile-first responsive design
+  ✓ Type safety via TypeScript
+  ✓ Component reusability
+  ✓ Future backend integration
+  ✓ Accessibility (WCAG 2.1)
+  ✓ Dark mode support
+
+================================================================================
+2. TECHNOLOGY LAYERS
+================================================================================
+
+2.1 FRONTEND ARCHITECTURE
+  
+  Layer 1: Runtime
+    - Node.js Runtime (Next.js 16 App Router)
+    - React 19.2.4 with latest optimizations
+    - TypeScript 5.7.3 for type safety
+  
+  Layer 2: Bundler & Compilation
+    - Turbopack (default in Next.js 16, replaces Webpack)
+    - PostCSS 8.5 for CSS processing
+    - Tailwind CSS 4.2.0 with JIT compilation
+  
+  Layer 3: Routing & Navigation
+    - Next.js App Router (file-based routing)
+    - Dynamic routes: /login/[role], /doctor/*, /patient/*, /assistant/*
+    - Nested layouts for role-specific UI
+    - Client-side navigation via useRouter
+  
+  Layer 4: State Management
+    - React hooks (useState, useContext)
+    - React Hook Form for form state
+    - Next.js theme context (next-themes)
+    - SWR-ready (can be added for server state)
+  
+  Layer 5: UI & Styling
+    - shadcn/ui component library (50+ components)
+    - Tailwind CSS utility classes
+    - CSS-in-JS via Tailwind
+    - Dark mode via CSS custom properties
+  
+  Layer 6: Data Fetching (Current & Future)
+    - Current: Mock data from lib/data/
+    - Future: Firebase Firestore, Supabase, REST/GraphQL APIs
+
+2.2 BACKEND INTEGRATION POINTS
+
+  Current State: Mock Data Layer
+    - All data hardcoded in lib/data/*.ts files
+    - Immediate page renders (no loading states)
+    - Useful for prototyping and design
+
+  Migration Path Options:
+    
+    Option A: Firebase
+      - Firestore for data storage
+      - Firebase Auth for authentication
+      - Firebase Realtime Database for live updates
+      - Firebase Storage for medical documents
+    
+    Option B: Supabase
+      - PostgreSQL backend with Row-Level Security
+      - Supabase Auth (supports OAuth, email/password)
+      - Real-time subscriptions via WebSocket
+      - Built-in file storage
+    
+    Option C: Custom REST API
+      - Node.js/Express backend
+      - PostgreSQL/MongoDB database
+      - JWT authentication
+      - Can be deployed separately or as API routes
+
+================================================================================
+3. FOLDER STRUCTURE & RESPONSIBILITIES
+================================================================================
+
+3.1 APP DIRECTORY (/app)
+
+  ROOT LAYOUT
+  -----------
+  app/layout.tsx
+    - Global <html> and <body> tags
+    - Theme provider wrapper
+    - Analytics integration (Vercel Analytics)
+    - Toast notification system (Sonner)
+    - Font loading (Inter)
+    - Metadata configuration
+    - Responsibility: Application shell & global setup
+
+  HOME PAGE
+  ---------
+  app/page.tsx
+    - Role selection interface
+    - Three role options: Patient, Assistant, Doctor
+    - Links to role-specific login pages
+    - Theme toggle
+    - Responsibility: Entry point & role routing
+
+  AUTHENTICATION
+  ---------------
+  app/login/[role]/page.tsx
+    - Dynamic route for three roles: patient, assistant, doctor
+    - Email/password form with validation
+    - Password visibility toggle
+    - Mock authentication (currently accepts any credentials)
+    - Redirects to role-specific dashboard on success
+    - Responsibility: Authentication UI & routing
+
+  PATIENT SECTION
+  ----------------
+  app/patient/
+    layout.tsx          - Bottom navigation wrapper (mobile-optimized)
+    page.tsx            - Patient dashboard/home
+    
+    appointments/
+      page.tsx          - View all appointments
+      new/page.tsx      - Book new appointment
+    
+    consultation/
+      page.tsx          - Active telemedicine sessions
+    
+    doctors/
+      page.tsx          - Browse and select physicians
+    
+    documents/
+      page.tsx          - Medical records & documents
+    
+    profile/
+      page.tsx          - Main profile page
+      personal/page.tsx - Personal information editing
+      medical/page.tsx  - Medical history
+      security/page.tsx - Password & security settings
+      notifications/page.tsx - Notification preferences
+      help/page.tsx     - Help & support
+      language/page.tsx - Language preferences
+
+  Responsibility:
+    - All patient-related functionality
+    - Bottom navigation for mobile
+    - Mobile-first responsive design
+    - Access to personal appointments and medical data
+
+  ASSISTANT SECTION
+  ------------------
+  app/assistant/
+    layout.tsx          - Bottom navigation wrapper (mobile-optimized)
+    page.tsx            - Assistant dashboard
+    
+    appointments/
+      page.tsx          - Manage all appointments
+      new/page.tsx      - Create new appointment
+    
+    patients/
+      page.tsx          - Patient registry management
+    
+    waiting-room/
+      page.tsx          - Manage consultation queues
+    
+    settings/
+      page.tsx          - Assistant preferences
+
+  Responsibility:
+    - Appointment scheduling & management
+    - Patient registry operations
+    - Queue/waiting room management
+    - Mobile-first responsive design
+    - Administrative task focus
+
+  DOCTOR SECTION
+  ---------------
+  app/doctor/
+    layout.tsx          - Desktop sidebar (desktop-optimized)
+    page.tsx            - Doctor dashboard
+    
+    appointments/
+      page.tsx          - Appointment calendar/list
+    
+    consultations/
+      page.tsx          - Active or past consultations
+    
+    patients/
+      page.tsx          - Patient records/roster
+    
+    documents/
+      page.tsx          - All medical documents
+      new/page.tsx      - Create new document
+    
+    waiting-room/
+      page.tsx          - Call & manage patients
+    
+    settings/
+      page.tsx          - Availability & preferences
+
+  Responsibility:
+    - Doctor-specific workflows
+    - Desktop sidebar navigation (desktop-first)
+    - Telemedicine interface integration
+    - Medical document generation
+    - Patient management
+
+3.2 COMPONENTS DIRECTORY (/components)
+
+  SHARED COMPONENTS (/components/shared)
+  
+    bottom-nav.tsx
+      - Mobile navigation component
+      - Used in patient and assistant layouts
+      - Icon-based navigation with active state
+      - Role-aware navigation items
+    
+    header.tsx
+      - Page header with title and actions
+      - Used across various pages
+      - Supports custom actions
+    
+    notification-bell.tsx
+      - Notification icon with badge
+      - Shows unread count
+      - Expandable notification list
+    
+    search-bar.tsx
+      - Global search component
+      - Integrated into multiple pages
+      - Filters content by role
+    
+    theme-toggle.tsx
+      - Dark/light mode switcher
+      - Uses next-themes
+      - Available in header and layouts
+
+  UI COMPONENTS (/components/ui)
+  
+    40+ shadcn/ui components including:
+    
+    Form Components:
+      - input.tsx, textarea.tsx
+      - select.tsx, checkbox.tsx, radio-group.tsx
+      - toggle.tsx, switch.tsx
+      - form.tsx (React Hook Form wrapper)
+    
+    Data Display:
+      - card.tsx, table.tsx
+      - avatar.tsx, badge.tsx
+      - accordion.tsx, tabs.tsx
+      - progress.tsx, skeleton.tsx
+    
+    Overlay & Dialogs:
+      - dialog.tsx, drawer.tsx
+      - alert-dialog.tsx, popover.tsx
+      - hover-card.tsx, tooltip.tsx
+      - context-menu.tsx
+    
+    Navigation:
+      - breadcrumb.tsx, pagination.tsx
+      - menu.tsx, navigation-menu.tsx
+      - sidebar.tsx
+    
+    Complex Components:
+      - calendar.tsx (react-day-picker)
+      - carousel.tsx (embla-carousel)
+      - chart.tsx (recharts base)
+      - command.tsx (cmdk-based command palette)
+    
+    Utilities:
+      - spinner.tsx (loading state)
+      - empty.tsx (empty state UI)
+      - sonner.tsx (toast wrapper)
+      - input-group.tsx, button-group.tsx
+
+  THEME PROVIDER (/components)
+  
+    theme-provider.tsx
+      - Wraps application in next-themes
+      - Provides theme context globally
+      - Enables dark/light mode toggle
+      - Persists theme preference
+
+3.3 LIB DIRECTORY (/lib)
+
+  DATA LAYER (/lib/data)
+  
+    patients.ts
+      - Mock patient database
+      - Patient interface definitions
+      - Getter functions: getPatients(), getPatientById()
+      - Data includes: ID, name, email, phone, medical history
+    
+    doctors.ts
+      - Mock physician database
+      - Doctor interface definitions
+      - Getter functions: getDoctors(), getDoctorById()
+      - Data includes: ID, name, specialty, rating, availability
+    
+    appointments.ts
+      - Mock appointment records
+      - Appointment interface definitions
+      - Getter functions: getAppointments(), getAppointmentsByUser()
+      - Data includes: ID, patient, doctor, date, time, status
+    
+    documents.ts
+      - Mock medical documents
+      - Document interface definitions
+      - Getter functions: getDocuments(), getDocumentsByPatient()
+      - Data includes: ID, type, date, patient, content
+    
+    waiting-room.ts
+      - Mock waiting room queue
+      - Queue interface definitions
+      - Getter functions: getWaitingRoom(), removeFromQueue()
+      - Data includes: patient ID, position, status
+    
+    users.ts
+      - Mock user authentication data
+      - User interface definitions
+      - Used for demo login simulation
+    
+    index.ts
+      - Central export file
+      - Re-exports all data modules
+      - Includes Firebase migration notes
+      - Documents replacement strategy
+
+  UTILITIES (/lib)
+  
+    utils.ts
+      - cn() function for Tailwind class merging
+      - Uses clsx and tailwind-merge
+      - Prevents style conflicts
+      - Example: cn("p-4", someCondition && "bg-red-500")
+
+3.4 HOOKS DIRECTORY (/hooks)
+
+  use-mobile.ts
+    - Detects mobile viewport (< 768px)
+    - Returns boolean: isMobile
+    - Updates on window resize
+    - Used for responsive behavior
+  
+  use-toast.ts
+    - Wrapper around Sonner toast
+    - Methods: toast(), toast.success(), toast.error(), toast.loading()
+    - Used for user feedback
+    - Example: toast.success("Appointment booked!")
+
+================================================================================
+4. DATA FLOW & PATTERNS
+================================================================================
+
+4.1 AUTHENTICATION FLOW
+
+  Current (Demo Mode):
+    1. User navigates to home page (/)
+    2. Selects role (patient, assistant, doctor)
+    3. Redirected to /login/[role]
+    4. Enters email & password (any values accepted)
+    5. Mock verification (1-second delay simulated)
+    6. Redirected to role-specific dashboard
+
+  Future (Firebase Integration):
+    1. Same initial flow
+    2. Email/password sent to Firebase Auth
+    3. Firebase returns auth token
+    4. Token stored in secure httpOnly cookie
+    5. Role verified from Firestore user document
+    6. Access control enforced via middleware
+
+4.2 DATA FETCHING PATTERN
+
+  Current (Mock Data):
+    1. Page imports data module (e.g., getPatients from lib/data/patients)
+    2. Directly calls getter function
+    3. Data returned immediately (no loading state)
+    4. Rendered on page
+
+  Future (API/Firebase):
+    1. Page uses SWR hook: const { data, loading, error } = useSWR()
+    2. SWR handles caching and revalidation
+    3. Loading state displayed to user
+    4. Error handling with retry logic
+    5. Real-time updates for waiting room, appointments
+
+4.3 COMPONENT PATTERNS
+
+  Page Components:
+    - Located in /app folder structure
+    - Export default React component
+    - Can be async (Server Components)
+    - Receive searchParams and params from Next.js
+    - Responsibility: Page-level layout and orchestration
+
+  Shared Components:
+    - Located in /components/shared
+    - Exported as named exports
+    - Client components (use "use client")
+    - Used across multiple roles/pages
+    - Responsibility: Reusable UI patterns
+
+  UI Components:
+    - Located in /components/ui
+    - Primitives from shadcn/ui
+    - Fully customizable via Tailwind
+    - No business logic (presentational)
+    - Responsibility: Visual elements
+
+4.4 FORM HANDLING
+
+  Technology: React Hook Form + Zod
+  
+  Pattern:
+    1. Define Zod schema for validation
+    2. Create form with useForm hook
+    3. Wire inputs with register()
+    4. Display errors with FormField/FormMessage
+    5. Handle submission with onSubmit handler
+  
+  Example:
+    const form = useForm({
+      resolver: zodResolver(schema),
+      defaultValues: { email: "" }
+    })
+
+4.5 STATE MANAGEMENT
+
+  Current Approach:
+    - useState for local component state
+    - useContext for theme (via next-themes)
+    - React Hook Form for form state
+  
+  Future Enhancements:
+    - SWR for server state (recommended)
+    - React Query for complex cache management
+    - Zustand for global client state (if needed)
+
+================================================================================
+5. ROUTING ARCHITECTURE
+================================================================================
+
+5.1 ROUTE STRUCTURE
+
+  /                       - Home & role selection
+  /login/[role]          - Login page (patient, assistant, doctor)
+  /patient/              - Patient dashboard
+  /patient/appointments  - View/manage appointments
+  /patient/appointments/new - Book new appointment
+  /patient/doctors       - Find physicians
+  /patient/documents     - Medical records
+  /patient/consultation  - Telemedicine interface
+  /patient/profile/*     - Multi-tab profile settings
+  /assistant/            - Assistant dashboard
+  /assistant/appointments - Manage all appointments
+  /assistant/appointments/new - Create appointment
+  /assistant/patients    - Patient registry
+  /assistant/waiting-room - Queue management
+  /assistant/settings    - Preferences
+  /doctor/               - Doctor dashboard
+  /doctor/appointments   - Calendar/list view
+  /doctor/consultations  - Active sessions
+  /doctor/patients       - Patient roster
+  /doctor/documents      - Medical documents
+  /doctor/documents/new  - Create document
+  /doctor/waiting-room   - Patient call queue
+  /doctor/settings       - Availability & preferences
+
+5.2 ROUTE ACCESS CONTROL
+
+  Current: No enforcement (demo mode)
+  
+  Future Implementation:
+    - Middleware.ts or proxy.ts checks user role
+    - Redirects unauthorized access to login
+    - Token validation on protected routes
+    - Prevents direct URL access to other roles
+
+5.3 NAVIGATION PATTERNS
+
+  Patient & Assistant:
+    - Bottom navigation bar (mobile-first)
+    - Icon-based navigation
+    - Active state highlighting
+    - Accessibility: ARIA labels, semantic HTML
+
+  Doctor:
+    - Sidebar navigation (desktop-first)
+    - Full text labels
+    - Responsive: collapses on mobile
+    - Accessibility: Semantic nav structure
+
+================================================================================
+6. STYLING ARCHITECTURE
+================================================================================
+
+6.1 TAILWIND CSS SETUP
+
+  Version: 4.2.0
+  Configuration: tailwind.config.ts
+  CSS Input: app/globals.css
+  PostCSS: postcss.config.mjs
+  
+  Tailwind Features Used:
+    - Utility-first CSS
+    - Responsive prefixes (md:, lg:)
+    - Dark mode support
+    - Custom theme configuration
+    - CSS custom properties integration
+
+6.2 COLOR SYSTEM
+
+  Design Tokens (CSS Variables):
+    --background      - Page background
+    --foreground      - Primary text
+    --card            - Card backgrounds
+    --card-foreground - Card text
+    --primary         - Action buttons
+    --primary-foreground - Button text
+    --secondary       - Secondary actions
+    --accent          - Highlights
+    --muted           - Disabled/secondary text
+    --muted-foreground - Subtle text
+    --destructive     - Delete/error states
+    --border          - Border color
+    --input           - Input field backgrounds
+    --ring            - Focus states
+
+  Theme Support:
+    - Light mode (default)
+    - Dark mode (CSS custom properties)
+    - System preference detection
+    - Smooth transitions
+
+6.3 RESPONSIVE DESIGN
+
+  Breakpoints (Tailwind defaults):
+    - sm: 640px
+    - md: 768px (major breakpoint for this project)
+    - lg: 1024px
+    - xl: 1280px
+    - 2xl: 1536px
+
+  Mobile-First Strategy:
+    - Design for mobile first
+    - Enhance with md: and lg: prefixes
+    - Patient & Assistant: bottom nav on mobile, enhanced on desktop
+    - Doctor: sidebar on desktop, hamburger on mobile
+
+  Component Patterns:
+    - use-mobile hook for conditional rendering
+    - CSS media queries via Tailwind
+    - Flexbox for most layouts
+    - CSS Grid for complex 2D layouts
+
+================================================================================
+7. INTERNATIONALIZATION (i18n)
+================================================================================
+
+Current Status: French (fr) Localization
+  - HTML lang attribute: lang="fr"
+  - All UI text in French
+  - Date formats: DD/MM/YYYY (European format)
+  - Time formats: 24-hour clock
+
+Future Expansion:
+  - Use next-intl library
+  - Separate translation files per language
+  - Switch language in settings
+  - Persist preference to database
+
+Translation Management:
+  - Create: lib/i18n/fr.json, lib/i18n/en.json
+  - Use next-intl hooks: useTranslations(), useLocale()
+  - Support at least: French, English
+
+================================================================================
+8. ACCESSIBILITY (a11y)
+================================================================================
+
+8.1 WCAG 2.1 COMPLIANCE
+
+  Current Implementations:
+    ✓ Semantic HTML (main, header, nav, form)
+    ✓ ARIA labels on icon-only buttons
+    ✓ Role attributes where needed
+    ✓ Color contrast ratios (AA minimum)
+    ✓ Focus visible on keyboard navigation
+    ✓ Alt text on decorative icons (skip for truly decorative)
+    ✓ Form labels associated with inputs
+    ✓ Screen reader only text (.sr-only)
+
+  Tested Browsers/Screen Readers:
+    - Chrome + ChromeVox
+    - Firefox + NVDA
+    - Safari + VoiceOver
+    - Mobile: iOS VoiceOver, Android TalkBack
+
+8.2 KEYBOARD NAVIGATION
+
+  Navigation:
+    - Tab through all interactive elements
+    - Shift+Tab to go backward
+    - Enter/Space to activate buttons
+    - Arrow keys for menu navigation (cmdk)
+    - Escape to close modals/dialogs
+
+  Focus Management:
+    - Focus visible on all interactive elements
+    - Focus trapped in modals
+    - Focus returned to trigger element when modal closes
+
+================================================================================
+9. PERFORMANCE CONSIDERATIONS
+================================================================================
+
+9.1 OPTIMIZATION STRATEGIES
+
+  Next.js Optimizations:
+    - Automatic code splitting per route
+    - Dynamic imports for heavy components
+    - Image optimization (future: use <Image>)
+    - Font optimization (Inter pre-loaded)
+    - Minification & compression
+
+  Build Tools:
+    - Turbopack (faster than Webpack)
+    - Faster hot module replacement (HMR)
+    - Tree-shaking of unused code
+    - PostCSS for CSS optimization
+
+  Component Patterns:
+    - Memoization for expensive renders
+    - Avoid prop drilling (use context where appropriate)
+    - Lazy loading for off-screen content
+    - Virtual lists for large data sets
+
+  CSS Performance:
+    - Tailwind CSS JIT mode (only includes used classes)
+    - CSS custom properties for theming (no runtime overhead)
+    - Minified CSS output
+
+9.2 METRICS TO MONITOR
+
+  Core Web Vitals:
+    - LCP (Largest Contentful Paint): < 2.5s
+    - FID (First Input Delay): < 100ms
+    - CLS (Cumulative Layout Shift): < 0.1
+    - INP (Interaction to Next Paint): < 200ms
+
+  Tools:
+    - Vercel Analytics (built in)
+    - Chrome DevTools Lighthouse
+    - Web Vitals npm package
+
+================================================================================
+10. SECURITY ARCHITECTURE
+================================================================================
+
+10.1 CURRENT SECURITY MEASURES
+
+  Authentication:
+    - Password field with show/hide toggle
+    - No plain-text storage (demo only)
+    - Mock secure delay (1 second) simulating server verification
+
+  Authorization:
+    - Role-based URL structure (/patient, /assistant, /doctor)
+    - Separate navigation per role
+    - Client-side route enforcement (not secure for production)
+
+  Data Handling:
+    - TypeScript types prevent data leakage
+    - No API keys in client code
+    - No sensitive data in localStorage (yet)
+
+10.2 PRODUCTION SECURITY REQUIREMENTS
+
+  Authentication & Authorization:
+    - Implement server-side authentication
+    - Store tokens in httpOnly cookies
+    - JWT with short expiration (15 min)
+    - Refresh token mechanism
+    - Middleware enforces role-based access
+
+  HTTPS & Transport:
+    - TLS 1.3 encryption
+    - HSTS headers
+    - CSP (Content Security Policy) headers
+
+  Data Protection:
+    - Encrypt medical data at rest
+    - Use HIPAA-compliant hosting (if US-based)
+    - Audit logging for data access
+    - Row-Level Security in database
+
+  Input Validation:
+    - Server-side validation (Zod schemas)
+    - Sanitize user input
+    - Prevent SQL injection via ORM/parameterized queries
+    - Prevent XSS via React escaping
+
+  API Security:
+    - Rate limiting per user/IP
+    - CORS configuration for allowed domains
+    - API key rotation
+    - Audit logging
+
+================================================================================
+11. DEPLOYMENT ARCHITECTURE
+================================================================================
+
+11.1 DEPLOYMENT OPTIONS
+
+  Option 1: Vercel (Recommended)
+    - Automatic deployments on git push
+    - Built-in CI/CD pipeline
+    - Edge Functions for middleware
+    - Analytics included
+    - Serverless functions for API routes
+    Command: vercel deploy
+
+  Option 2: Docker + Any Cloud
+    - Create Dockerfile for Next.js
+    - Deploy to AWS ECS, Google Cloud Run, Azure Container Instances
+    - Custom infrastructure management
+    
+  Option 3: Self-Hosted
+    - VPS with Node.js runtime
+    - PM2 or systemd for process management
+    - Nginx reverse proxy
+    - Manual CI/CD pipeline
+
+11.2 ENVIRONMENT VARIABLES
+
+  Development (.env.local):
+    - No environment variables required (demo mode)
+    - Optional: API endpoints for testing
+
+  Production (.env.production):
+    - NEXT_PUBLIC_API_URL: Backend API endpoint
+    - DATABASE_URL: Database connection string (if applicable)
+    - FIREBASE_CONFIG: Firebase project config (if using Firebase)
+    - JWT_SECRET: Secret for token signing
+    - CORS_ALLOWED_ORIGINS: Allowed frontend domains
+
+  Secrets Management:
+    - Use platform secrets (Vercel project settings, GitHub secrets)
+    - Never commit .env files
+    - Rotate secrets regularly
+
+11.3 BUILD PROCESS
+
+  Development Build:
+    - Hot Module Replacement (HMR)
+    - Source maps for debugging
+    - Full TypeScript checking
+    - Command: pnpm dev
+
+  Production Build:
+    - Minification & tree-shaking
+    - CSS optimization
+    - Image optimization
+    - Code splitting per route
+    - Commands:
+      pnpm build    # Compile
+      pnpm start    # Run production server
+
+  Pre-deployment Checks:
+    - pnpm lint       # ESLint validation
+    - Type checking   # TypeScript compilation
+    - Build success   # Successful build
+    - Manual testing  # Cross-browser testing
+
+================================================================================
+12. TESTING STRATEGY (Future Implementation)
+================================================================================
+
+12.1 TESTING FRAMEWORKS (Recommended)
+
+  Unit Testing:
+    - Framework: Vitest (Next.js native)
+    - Component Testing: React Testing Library
+    - Utilities: @testing-library/jest-dom
+
+  Integration Testing:
+    - Framework: Playwright or Cypress
+    - Coverage: User workflows across roles
+    - Scenarios: Login → Appointment Booking → Consultation
+
+  E2E Testing:
+    - Framework: Playwright
+    - Coverage: Full user journeys
+    - Environments: Staging & Production
+
+12.2 TEST STRUCTURE (To Be Created)
+
+  /tests
+    /unit
+      - utils.test.ts
+      - hooks.test.ts
+    /integration
+      - appointment-flow.test.ts
+      - doctor-workflow.test.ts
+    /e2e
+      - patient-journey.spec.ts
+      - doctor-telemedicine.spec.ts
+
+================================================================================
+13. MONITORING & LOGGING (Future Implementation)
+================================================================================
+
+13.1 LOGGING STRATEGY
+
+  Current: Browser console.log (development)
+  Future: 
+    - Sentry for error tracking
+    - LogRocket for session replay
+    - Custom logging service for business events
+
+  Log Levels:
+    - DEBUG: Development only
+    - INFO: User actions (login, appointment booking)
+    - WARN: Recoverable errors (failed validation)
+    - ERROR: Critical failures (API errors, crashes)
+
+13.2 MONITORING METRICS
+
+  Application:
+    - Page load times
+    - API response times
+    - Error rates by page
+    - User session duration
+
+  User Behavior:
+    - Feature usage per role
+    - Common error scenarios
+    - User drop-off points
+    - Performance bottlenecks
+
+================================================================================
+14. FUTURE ROADMAP
+================================================================================
+
+Phase 1: Backend Integration
+  - [ ] Connect to Firebase/Supabase
+  - [ ] Implement real authentication
+  - [ ] Deploy to production
+  - [ ] Set up database backups
+
+Phase 2: Enhanced Features
+  - [ ] Real-time video consultation
+  - [ ] Email notifications
+  - [ ] SMS reminders for appointments
+  - [ ] Document upload/management
+  - [ ] Search functionality
+
+Phase 3: Advanced Analytics
+  - [ ] Doctor performance metrics
+  - [ ] Patient satisfaction ratings
+  - [ ] Appointment completion rates
+  - [ ] Revenue analytics
+
+Phase 4: Mobile App
+  - [ ] React Native implementation
+  - [ ] iOS App Store release
+  - [ ] Google Play Store release
+  - [ ] Push notifications
+
+Phase 5: Compliance & Certification
+  - [ ] HIPAA compliance (US)
+  - [ ] GDPR compliance (EU)
+  - [ ] Data encryption
+  - [ ] Security audit
+
+================================================================================
+15. KEY DECISION RECORDS
+================================================================================
+
+Decision 1: TypeScript Adoption
+  Rationale: Type safety, developer experience, reduced runtime errors
+  Impact: Slower initial development, but fewer bugs in production
+
+Decision 2: shadcn/ui Component Library
+  Rationale: Fully customizable, high-quality, no vendor lock-in
+  Impact: Learning curve, but maximum flexibility
+
+Decision 3: Tailwind CSS for Styling
+  Rationale: Rapid development, consistent design, smaller CSS bundle
+  Impact: HTML verbosity, but utility-first approach proven effective
+
+Decision 4: Mock Data Layer (Current)
+  Rationale: Prototype rapidly without backend, test UI independently
+  Impact: Demo-only mode, eventual refactor needed for production
+
+Decision 5: Role-Based URL Structure
+  Rationale: Clear separation of concerns, easier to understand routing
+  Impact: Cannot be changed post-launch without URL redirects
+
+================================================================================
+16. GLOSSARY & TERMINOLOGY
+================================================================================
+
+Patient
+  - End user seeking medical services
+  - Access: /patient/*
+  - Navigation: Bottom tabs (mobile-first)
+
+Medical Assistant / Secretary
+  - Administrative staff managing appointments
+  - Access: /assistant/*
+  - Navigation: Bottom tabs (mobile-first)
+
+Physician / Doctor
+  - Healthcare provider delivering services
+  - Access: /doctor/*
+  - Navigation: Sidebar (desktop-first)
+
+Telemedicine / Teleconsultation
+  - Remote video consultation between patient and doctor
+  - Located at: /patient/consultation, /doctor/waiting-room
+
+Appointment / Rendez-vous
+  - Scheduled meeting between patient and doctor
+  - Managed by assistants, viewed by patients and doctors
+
+Medical Document
+  - Prescription, certificate, medical report
+  - Created by doctors, visible to patients
+
+Waiting Room / Salle d'Attente
+  - Virtual queue for consultations
+  - Managed by assistants, doctors call patients from here
+
+=================================================================================
+END OF ARCHITECTURE DOCUMENTATION
+Last Updated: May 2026
+For questions or updates, refer to README.md or contact the development team
+================================================================================

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1565C0">
+    <title>Sahti - Inscription</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+        }
+        
+        .auth-header {
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+        
+        .auth-content {
+            flex: 1;
+            padding: var(--spacing-md);
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .auth-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .auth-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .auth-form {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+        
+        .auth-footer p {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .terms-check {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .terms-check a {
+            color: var(--primary);
+        }
+        
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .step {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            background: var(--gray-200);
+            color: var(--text-muted);
+        }
+        
+        .step.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .step.completed {
+            background: var(--success);
+            color: var(--white);
+        }
+        
+        .step-line {
+            width: 40px;
+            height: 2px;
+            background: var(--gray-200);
+        }
+        
+        .step-line.completed {
+            background: var(--success);
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .gender-options {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .gender-option {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .gender-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .gender-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+        
+        .gender-option input {
+            display: none;
+        }
+        
+        .gender-option svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-secondary);
+        }
+        
+        .gender-option.selected svg {
+            color: var(--primary);
+        }
+        
+        .gender-option span {
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .gender-option.selected span {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <!-- Header -->
+        <header class="auth-header">
+            <a href="login.html" class="back-btn" style="display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 14px;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Retour
+            </a>
+        </header>
+
+        <!-- Content -->
+        <main class="auth-content">
+            <h1 class="auth-title">Creer un compte</h1>
+            <p class="auth-subtitle">Rejoignez Sahti pour gerer vos rendez-vous medicaux</p>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" id="step1Indicator">1</div>
+                <div class="step-line" id="line1"></div>
+                <div class="step" id="step2Indicator">2</div>
+                <div class="step-line" id="line2"></div>
+                <div class="step" id="step3Indicator">3</div>
+            </div>
+
+            <form class="auth-form" id="registerForm">
+                <!-- Step 1: Personal Info -->
+                <div class="form-step active" id="step1">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">Prenom</label>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                class="form-input" 
+                                placeholder="Votre prenom"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Nom</label>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                class="form-input" 
+                                placeholder="Votre nom"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Genre</label>
+                        <div class="gender-options">
+                            <label class="gender-option">
+                                <input type="radio" name="gender" value="male" required>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="10" cy="14" r="5"/>
+                                    <path d="M19 5l-5.4 5.4M19 5h-5M19 5v5"/>
+                                </svg>
+                                <span>Homme</span>
+                            </label>
+                            <label class="gender-option">
+                                <input type="radio" name="gender" value="female">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="5"/>
+                                    <path d="M12 13v8M9 18h6"/>
+                                </svg>
+                                <span>Femme</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="birthdate">Date de naissance</label>
+                        <input 
+                            type="date" 
+                            id="birthdate" 
+                            class="form-input" 
+                            required
+                        >
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-full btn-lg" onclick="nextStep(2)">
+                        Continuer
+                    </button>
+                </div>
+
+                <!-- Step 2: Contact Info -->
+                <div class="form-step" id="step2">
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Numero de telephone</label>
+                        <div class="input-group">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                            </svg>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                class="form-input" 
+                                placeholder="0555 00 00 00"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email (optionnel)</label>
+                        <div class="input-group">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                class="form-input" 
+                                placeholder="votre@email.com"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="wilaya">Wilaya</label>
+                        <select id="wilaya" class="form-input form-select" required>
+                            <option value="">Selectionnez votre wilaya</option>
+                            <option value="16">Alger</option>
+                            <option value="31">Oran</option>
+                            <option value="25">Constantine</option>
+                            <option value="09">Blida</option>
+                            <option value="19">Setif</option>
+                            <option value="23">Annaba</option>
+                            <option value="06">Bejaia</option>
+                            <option value="15">Tizi Ouzou</option>
+                            <option value="05">Batna</option>
+                            <option value="07">Biskra</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-sm);">
+                        <button type="button" class="btn btn-ghost btn-lg" style="flex: 1;" onclick="prevStep(1)">
+                            Retour
+                        </button>
+                        <button type="button" class="btn btn-primary btn-lg" style="flex: 2;" onclick="nextStep(3)">
+                            Continuer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Security -->
+                <div class="form-step" id="step3">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Mot de passe</label>
+                        <div class="input-group">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0110 0v4"/>
+                            </svg>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="form-input" 
+                                placeholder="Minimum 6 caracteres"
+                                required
+                                minlength="6"
+                            >
+                            <button type="button" class="input-action toggle-password">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirmer le mot de passe</label>
+                        <div class="input-group">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0110 0v4"/>
+                            </svg>
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                class="form-input" 
+                                placeholder="Confirmez votre mot de passe"
+                                required
+                                data-confirm="#password"
+                            >
+                        </div>
+                    </div>
+
+                    <label class="form-check terms-check">
+                        <input type="checkbox" required>
+                        <span class="form-check-label">
+                            J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialite</a>
+                        </span>
+                    </label>
+
+                    <div style="display: flex; gap: var(--spacing-sm);">
+                        <button type="button" class="btn btn-ghost btn-lg" style="flex: 1;" onclick="prevStep(2)">
+                            Retour
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg" style="flex: 2;">
+                            Creer mon compte
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+
+        <!-- Footer -->
+        <footer class="auth-footer">
+            <p>Vous avez deja un compte ? <a href="login.html">Se connecter</a></p>
+        </footer>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        let currentStep = 1;
+
+        function nextStep(step) {
+            // Valider l'etape actuelle
+            const currentStepEl = document.getElementById('step' + currentStep);
+            const inputs = currentStepEl.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value) {
+                    input.classList.add('error');
+                    isValid = false;
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+
+            if (!isValid) {
+                UI.toast('Veuillez remplir tous les champs requis', 'error');
+                return;
+            }
+
+            // Passer a l'etape suivante
+            currentStep = step;
+            updateSteps();
+        }
+
+        function prevStep(step) {
+            currentStep = step;
+            updateSteps();
+        }
+
+        function updateSteps() {
+            // Masquer toutes les etapes
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            
+            // Afficher l'etape actuelle
+            document.getElementById('step' + currentStep).classList.add('active');
+            
+            // Mettre a jour les indicateurs
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById('step' + i + 'Indicator');
+                const line = document.getElementById('line' + (i - 1));
+                
+                indicator.classList.remove('active', 'completed');
+                
+                if (i < currentStep) {
+                    indicator.classList.add('completed');
+                    indicator.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+                    if (line) line.classList.add('completed');
+                } else if (i === currentStep) {
+                    indicator.classList.add('active');
+                    indicator.textContent = i;
+                    if (line) line.classList.remove('completed');
+                } else {
+                    indicator.textContent = i;
+                    if (line) line.classList.remove('completed');
+                }
+            }
+        }
+
+        // Gender selection
+        document.querySelectorAll('.gender-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.gender-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+            });
+        });
+
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                UI.toast('Les mots de passe ne correspondent pas', 'error');
+                return;
+            }
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.classList.add('btn-loading');
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.disabled = false;
+                
+                UI.toast('Compte cree avec succes !', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = '../patient/home.html';
+                }, 1000);
+            }, 1500);
+        });
+
+        // Phone formatting
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 10) value = value.slice(0, 10);
+            
+            if (value.length >= 4) {
+                value = value.slice(0, 4) + ' ' + value.slice(4);
+            }
+            if (value.length >= 7) {
+                value = value.slice(0, 7) + ' ' + value.slice(7);
+            }
+            if (value.length >= 10) {
+                value = value.slice(0, 10) + ' ' + value.slice(10);
+            }
+            
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>

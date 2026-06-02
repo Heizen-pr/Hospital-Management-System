@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1565C0">
+    <title>Sahti - Medecins</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/patient.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="patient-layout">
+        <!-- Header -->
+        <header class="navbar">
+            <div class="navbar-brand">
+                <h1 class="navbar-title">Medecins</h1>
+            </div>
+            <div class="navbar-actions">
+                <button class="btn-icon" onclick="openFilters()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="4" y1="21" x2="4" y2="14"/>
+                        <line x1="4" y1="10" x2="4" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12" y2="3"/>
+                        <line x1="20" y1="21" x2="20" y2="16"/>
+                        <line x1="20" y1="12" x2="20" y2="3"/>
+                        <line x1="1" y1="14" x2="7" y2="14"/>
+                        <line x1="9" y1="8" x2="15" y2="8"/>
+                        <line x1="17" y1="16" x2="23" y2="16"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search -->
+        <div class="search-section" style="background: var(--white); padding-bottom: 0;">
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Rechercher un medecin..." id="searchInput">
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-chips" style="padding: var(--spacing-md); background: var(--white); overflow-x: auto; display: flex; gap: var(--spacing-sm);">
+            <button class="filter-chip active" data-filter="all">Tous</button>
+            <button class="filter-chip" data-filter="available">Disponibles</button>
+            <button class="filter-chip" data-filter="nearby">Proche</button>
+            <button class="filter-chip" data-filter="top-rated">Mieux notes</button>
+        </div>
+
+        <!-- Specialty Filter (if coming from specialty page) -->
+        <div class="specialty-filter" id="specialtyFilter" style="display: none; padding: var(--spacing-sm) var(--spacing-md); background: var(--primary-bg);">
+            <span id="specialtyName" style="font-size: var(--font-size-sm); color: var(--primary); font-weight: 500;"></span>
+            <button onclick="clearSpecialtyFilter()" style="margin-left: var(--spacing-sm); color: var(--primary);">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Doctors List -->
+        <main class="patient-content" style="padding-top: var(--spacing-sm);">
+            <div class="doctors-list" id="doctorsList">
+                <!-- Doctor 1 -->
+                <a href="doctor-profile.html?id=1" class="doctor-card-enhanced">
+                    <div class="doctor-image" style="display: flex; align-items: center; justify-content: center; background: var(--primary-bg); color: var(--primary); font-weight: 600; font-size: 20px;">
+                        KB
+                    </div>
+                    <div class="doctor-details">
+                        <h3 class="doctor-name">Dr. Karim Benali</h3>
+                        <p class="doctor-specialty">Cardiologue</p>
+                        <p class="doctor-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Alger, Hydra - 2.5 km
+                        </p>
+                        <div class="doctor-footer">
+                            <div class="doctor-rating">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.8
+                                <span class="doctor-reviews">(127)</span>
+                            </div>
+                            <span class="availability">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="5"/>
+                                </svg>
+                                Aujourd'hui
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Doctor 2 -->
+                <a href="doctor-profile.html?id=2" class="doctor-card-enhanced">
+                    <div class="doctor-image" style="display: flex; align-items: center; justify-content: center; background: var(--secondary-bg); color: var(--secondary-dark); font-weight: 600; font-size: 20px;">
+                        SM
+                    </div>
+                    <div class="doctor-details">
+                        <h3 class="doctor-name">Dr. Sara Mansouri</h3>
+                        <p class="doctor-specialty">Dermatologue</p>
+                        <p class="doctor-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Alger, Bab Ezzouar - 5.1 km
+                        </p>
+                        <div class="doctor-footer">
+                            <div class="doctor-rating">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.9
+                                <span class="doctor-reviews">(89)</span>
+                            </div>
+                            <span class="availability">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="5"/>
+                                </svg>
+                                Demain
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Doctor 3 -->
+                <a href="doctor-profile.html?id=3" class="doctor-card-enhanced">
+                    <div class="doctor-image" style="display: flex; align-items: center; justify-content: center; background: #E8F5E9; color: #43A047; font-weight: 600; font-size: 20px;">
+                        YB
+                    </div>
+                    <div class="doctor-details">
+                        <h3 class="doctor-name">Dr. Youcef Boudiaf</h3>
+                        <p class="doctor-specialty">Medecin generaliste</p>
+                        <p class="doctor-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Alger, El Harrach - 3.2 km
+                        </p>
+                        <div class="doctor-footer">
+                            <div class="doctor-rating">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.7
+                                <span class="doctor-reviews">(203)</span>
+                            </div>
+                            <span class="availability" style="color: var(--warning);">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="color: var(--warning);">
+                                    <circle cx="12" cy="12" r="5"/>
+                                </svg>
+                                Ven, 17 Jan
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Doctor 4 -->
+                <a href="doctor-profile.html?id=4" class="doctor-card-enhanced">
+                    <div class="doctor-image" style="display: flex; align-items: center; justify-content: center; background: #E8EAF6; color: #5C6BC0; font-weight: 600; font-size: 20px;">
+                        AB
+                    </div>
+                    <div class="doctor-details">
+                        <h3 class="doctor-name">Dr. Ahmed Bouzid</h3>
+                        <p class="doctor-specialty">Neurologue</p>
+                        <p class="doctor-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Alger, Kouba - 4.8 km
+                        </p>
+                        <div class="doctor-footer">
+                            <div class="doctor-rating">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.6
+                                <span class="doctor-reviews">(156)</span>
+                            </div>
+                            <span class="availability">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="5"/>
+                                </svg>
+                                Aujourd'hui
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Doctor 5 -->
+                <a href="doctor-profile.html?id=5" class="doctor-card-enhanced">
+                    <div class="doctor-image" style="display: flex; align-items: center; justify-content: center; background: #FCE4EC; color: #EC407A; font-weight: 600; font-size: 20px;">
+                        FA
+                    </div>
+                    <div class="doctor-details">
+                        <h3 class="doctor-name">Dr. Fatima Amrani</h3>
+                        <p class="doctor-specialty">Gynecologue</p>
+                        <p class="doctor-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Alger, Ben Aknoun - 6.3 km
+                        </p>
+                        <div class="doctor-footer">
+                            <div class="doctor-rating">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.9
+                                <span class="doctor-reviews">(78)</span>
+                            </div>
+                            <span class="availability">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="5"/>
+                                </svg>
+                                Demain
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Doctor 6 -->
+                <a href="doctor-profile.html?id=6" class="doctor-card-enhanced">
+                    <div class="doctor-image" style="display: flex; align-items: center; justify-content: center; background: #F3E5F5; color: #8E24AA; font-weight: 600; font-size: 20px;">
+                        MK
+                    </div>
+                    <div class="doctor-details">
+                        <h3 class="doctor-name">Dr. Mohamed Kaci</h3>
+                        <p class="doctor-specialty">Dentiste</p>
+                        <p class="doctor-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Alger, Bir Mourad Rais - 1.8 km
+                        </p>
+                        <div class="doctor-footer">
+                            <div class="doctor-rating">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.5
+                                <span class="doctor-reviews">(234)</span>
+                            </div>
+                            <span class="availability">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="5"/>
+                                </svg>
+                                Aujourd'hui
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    <polyline points="9,22 9,12 15,12 15,22"/>
+                </svg>
+                <span>Accueil</span>
+            </a>
+            <a href="appointments.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>RDV</span>
+            </a>
+            <a href="doctors.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                <span>Medecins</span>
+            </a>
+            <a href="documents.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10,9 9,9 8,9"/>
+                </svg>
+                <span>Documents</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Filter Bottom Sheet -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="bottom-sheet" id="filterSheet">
+        <div class="bottom-sheet-handle"></div>
+        <div class="modal-header">
+            <h3 class="modal-title">Filtres</h3>
+            <button class="modal-close" onclick="closeFilters()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">Specialite</label>
+                <select class="form-input form-select">
+                    <option value="">Toutes les specialites</option>
+                    <option value="cardiology">Cardiologie</option>
+                    <option value="dermatology">Dermatologie</option>
+                    <option value="neurology">Neurologie</option>
+                    <option value="general">Medecine generale</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Distance maximum</label>
+                <select class="form-input form-select">
+                    <option value="">Sans limite</option>
+                    <option value="2">2 km</option>
+                    <option value="5">5 km</option>
+                    <option value="10">10 km</option>
+                    <option value="20">20 km</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Disponibilite</label>
+                <select class="form-input form-select">
+                    <option value="">Toutes</option>
+                    <option value="today">Aujourd'hui</option>
+                    <option value="tomorrow">Demain</option>
+                    <option value="week">Cette semaine</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Note minimum</label>
+                <select class="form-input form-select">
+                    <option value="">Toutes</option>
+                    <option value="4.5">4.5 et plus</option>
+                    <option value="4">4 et plus</option>
+                    <option value="3.5">3.5 et plus</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="resetFilters()">Reinitialiser</button>
+            <button class="btn btn-primary" onclick="applyFilters()">Appliquer</button>
+        </div>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Check for specialty filter from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const specialty = urlParams.get('specialty');
+        
+        if (specialty) {
+            const specialtyNames = {
+                'cardiology': 'Cardiologie',
+                'neurology': 'Neurologie',
+                'dermatology': 'Dermatologie',
+                'ophthalmology': 'Ophtalmologie',
+                'dentistry': 'Dentiste',
+                'pediatrics': 'Pediatrie',
+                'gynecology': 'Gynecologie',
+                'general': 'Medecine generale'
+            };
+            
+            document.getElementById('specialtyFilter').style.display = 'flex';
+            document.getElementById('specialtyName').textContent = specialtyNames[specialty] || specialty;
+        }
+
+        function clearSpecialtyFilter() {
+            document.getElementById('specialtyFilter').style.display = 'none';
+            window.history.replaceState({}, '', 'doctors.html');
+        }
+
+        // Filter chips
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', Utils.debounce(function(e) {
+            const query = e.target.value.toLowerCase();
+            // Filter doctors logic here
+            console.log('Searching for:', query);
+        }, 300));
+
+        // Filter sheet
+        function openFilters() {
+            document.getElementById('modalBackdrop').classList.add('show');
+            document.getElementById('filterSheet').classList.add('show');
+        }
+
+        function closeFilters() {
+            document.getElementById('modalBackdrop').classList.remove('show');
+            document.getElementById('filterSheet').classList.remove('show');
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('#filterSheet select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+        }
+
+        function applyFilters() {
+            closeFilters();
+            UI.toast('Filtres appliques', 'success');
+        }
+
+        document.getElementById('modalBackdrop').addEventListener('click', closeFilters);
+    </script>
+</body>
+</html>

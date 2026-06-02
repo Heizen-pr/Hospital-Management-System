@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1565C0">
+    <meta name="description" content="Sahti - Application de prise de rendez-vous medicaux en ligne">
+    <title>Sahti - Bienvenue</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="welcome-page">
+    <div class="welcome-container">
+        <!-- Header avec logo -->
+        <header class="welcome-header">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="#1565C0"/>
+                    <path d="M24 12V36M16 24H32" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <h1 class="logo-text">Sahti</h1>
+            </div>
+            <p class="welcome-subtitle">Votre sante, notre priorite</p>
+        </header>
+
+        <!-- Illustration -->
+        <div class="welcome-illustration">
+            <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Medecin -->
+                <circle cx="150" cy="60" r="30" fill="#E3F2FD"/>
+                <circle cx="150" cy="55" r="20" fill="#90CAF9"/>
+                <path d="M130 100 Q150 120 170 100" stroke="#1565C0" stroke-width="3" fill="none"/>
+                <rect x="135" y="85" width="30" height="40" rx="5" fill="#1565C0"/>
+                <rect x="140" y="95" width="20" height="5" rx="2" fill="white"/>
+                <rect x="148" y="90" width="4" height="15" rx="2" fill="white"/>
+                <!-- Stethoscope -->
+                <path d="M165 105 Q180 110 175 130 Q170 145 155 140" stroke="#00BFA5" stroke-width="3" fill="none"/>
+                <circle cx="155" cy="140" r="5" fill="#00BFA5"/>
+                <!-- Coeur pulse -->
+                <path d="M80 150 L90 150 L95 140 L105 160 L115 145 L120 150 L130 150" stroke="#FF7043" stroke-width="2" fill="none"/>
+                <!-- Document -->
+                <rect x="180" y="130" width="40" height="50" rx="4" fill="#E8F5E9"/>
+                <rect x="188" y="140" width="24" height="3" rx="1" fill="#00BFA5"/>
+                <rect x="188" y="148" width="20" height="3" rx="1" fill="#00BFA5" opacity="0.6"/>
+                <rect x="188" y="156" width="16" height="3" rx="1" fill="#00BFA5" opacity="0.4"/>
+            </svg>
+        </div>
+
+        <!-- Texte de bienvenue -->
+        <div class="welcome-content">
+            <h2>Bienvenue sur Sahti</h2>
+            <p>Gerez vos rendez-vous medicaux facilement et en toute securite. Consultez des medecins, suivez vos documents et bien plus encore.</p>
+        </div>
+
+        <!-- Choix du type d'utilisateur -->
+        <div class="user-type-selection">
+            <h3>Vous etes :</h3>
+            <div class="user-type-cards">
+                <a href="pages/auth/login.html?type=patient" class="user-type-card patient-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <span class="card-title">Patient</span>
+                    <span class="card-desc">Prendre rendez-vous</span>
+                </a>
+                <a href="pages/auth/login.html?type=medecin" class="user-type-card medecin-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <span class="card-title">Medecin</span>
+                    <span class="card-desc">Gerer mes patients</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="welcome-footer">
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="ar">AR</button>
+            </div>
+            <p class="copyright">2024 Sahti. Tous droits reserves.</p>
+        </footer>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

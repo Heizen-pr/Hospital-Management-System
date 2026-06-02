@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahti - Gestion des Rendez-vous</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/secretaire.css">
+</head>
+<body>
+    <div class="app-container secretaire-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>Sahti</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Tableau de Bord</span>
+                </a>
+                <a href="appointments.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Rendez-vous</span>
+                </a>
+                <a href="waiting-room.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Salle d'attente</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Patients</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../../index.html" class="nav-item logout">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Deconnexion</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <h1>Gestion des Rendez-vous</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" onclick="openNewAppointmentModal()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                        Nouveau RDV
+                    </button>
+                </div>
+            </header>
+
+            <!-- Appointments Content -->
+            <div class="appointments-content">
+                <!-- Calendar Navigation -->
+                <div class="calendar-nav">
+                    <button class="nav-btn" onclick="previousDay()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <div class="date-picker">
+                        <input type="date" id="selectedDate" onchange="changeDate()">
+                        <span class="date-display" id="dateDisplay">Aujourd'hui, 30 Avril 2026</span>
+                    </div>
+                    <button class="nav-btn" onclick="nextDay()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="btn btn-outline today-btn" onclick="goToToday()">Aujourd'hui</button>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <select class="filter-select" id="filterDoctor">
+                        <option value="all">Tous les medecins</option>
+                        <option value="dr-khelifa">Dr. Khelifa</option>
+                        <option value="dr-amrani">Dr. Amrani</option>
+                        <option value="dr-belaid">Dr. Belaid</option>
+                    </select>
+                    <select class="filter-select" id="filterStatus">
+                        <option value="all">Tous les statuts</option>
+                        <option value="pending">En attente</option>
+                        <option value="confirmed">Confirme</option>
+                        <option value="completed">Termine</option>
+                        <option value="cancelled">Annule</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="list" onclick="setView('list')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button class="view-btn" data-view="calendar" onclick="setView('calendar')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- List View -->
+                <div class="appointments-view list-view" id="listView">
+                    <div class="appointments-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Heure</th>
+                                    <th>Patient</th>
+                                    <th>Medecin</th>
+                                    <th>Type</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsTableBody">
+                                <tr>
+                                    <td><strong>08:30</strong></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">MA</div>
+                                            <div class="patient-info">
+                                                <span class="name">Mohamed Ali</span>
+                                                <span class="phone">0555 12 34 56</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td><span class="type-badge consultation">Consultation</span></td>
+                                    <td><span class="status-badge completed">Termine</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action view" onclick="viewAppointment(1)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="current">
+                                    <td><strong>09:00</strong></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">AB</div>
+                                            <div class="patient-info">
+                                                <span class="name">Ahmed Benali</span>
+                                                <span class="phone">0661 23 45 67</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td><span class="type-badge consultation">Consultation</span></td>
+                                    <td><span class="status-badge in-progress">En cours</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action view" onclick="viewAppointment(2)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>09:15</strong></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">FZ</div>
+                                            <div class="patient-info">
+                                                <span class="name">Fatima Zohra</span>
+                                                <span class="phone">0770 34 56 78</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td><span class="type-badge followup">Suivi</span></td>
+                                    <td><span class="status-badge confirmed">Confirme</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action view" onclick="viewAppointment(3)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action edit" onclick="editAppointment(3)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelAppointment(3)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>09:30</strong></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">KM</div>
+                                            <div class="patient-info">
+                                                <span class="name">Karim Mansouri</span>
+                                                <span class="phone">0550 45 67 89</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td><span class="type-badge consultation">Consultation</span></td>
+                                    <td><span class="status-badge confirmed">Confirme</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action view" onclick="viewAppointment(4)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action edit" onclick="editAppointment(4)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelAppointment(4)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>10:00</strong></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">SB</div>
+                                            <div class="patient-info">
+                                                <span class="name">Sara Boumediene</span>
+                                                <span class="phone">0660 56 78 90</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Amrani</td>
+                                    <td><span class="type-badge teleconsult">Teleconsultation</span></td>
+                                    <td><span class="status-badge pending">En attente</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action view" onclick="viewAppointment(5)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action confirm" onclick="confirmAppointment(5)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action edit" onclick="editAppointment(5)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelAppointment(5)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="cancelled">
+                                    <td><strong>10:30</strong></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">SM</div>
+                                            <div class="patient-info">
+                                                <span class="name">Sofiane Merad</span>
+                                                <span class="phone">0771 67 89 01</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td><span class="type-badge consultation">Consultation</span></td>
+                                    <td><span class="status-badge cancelled">Annule</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action view" onclick="viewAppointment(6)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action restore" onclick="restoreAppointment(6)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polyline points="1 4 1 10 7 10"></polyline>
+                                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Calendar View (Hidden by default) -->
+                <div class="appointments-view calendar-view hidden" id="calendarView">
+                    <div class="calendar-grid">
+                        <div class="time-column">
+                            <div class="time-slot">08:00</div>
+                            <div class="time-slot">09:00</div>
+                            <div class="time-slot">10:00</div>
+                            <div class="time-slot">11:00</div>
+                            <div class="time-slot">12:00</div>
+                            <div class="time-slot">14:00</div>
+                            <div class="time-slot">15:00</div>
+                            <div class="time-slot">16:00</div>
+                            <div class="time-slot">17:00</div>
+                        </div>
+                        <div class="doctor-column" data-doctor="Dr. Khelifa">
+                            <div class="column-header">Dr. Khelifa</div>
+                            <div class="appointments-column">
+                                <div class="appointment-block completed" style="top: 30px; height: 45px;">
+                                    <span class="time">08:30</span>
+                                    <span class="patient">Mohamed Ali</span>
+                                </div>
+                                <div class="appointment-block in-progress" style="top: 60px; height: 45px;">
+                                    <span class="time">09:00</span>
+                                    <span class="patient">Ahmed Benali</span>
+                                </div>
+                                <div class="appointment-block confirmed" style="top: 75px; height: 45px;">
+                                    <span class="time">09:15</span>
+                                    <span class="patient">Fatima Zohra</span>
+                                </div>
+                                <div class="appointment-block confirmed" style="top: 90px; height: 45px;">
+                                    <span class="time">09:30</span>
+                                    <span class="patient">Karim Mansouri</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doctor-column" data-doctor="Dr. Amrani">
+                            <div class="column-header">Dr. Amrani</div>
+                            <div class="appointments-column">
+                                <div class="appointment-block pending" style="top: 120px; height: 45px;">
+                                    <span class="time">10:00</span>
+                                    <span class="patient">Sara Boumediene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Appointment Modal -->
+    <div class="modal" id="newAppointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nouveau Rendez-vous</h3>
+                <button class="modal-close" onclick="closeModal('newAppointmentModal')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="newAppointmentForm">
+                    <div class="form-group">
+                        <label>Patient</label>
+                        <input type="text" class="form-input" placeholder="Rechercher un patient...">
+                    </div>
+                    <div class="form-group">
+                        <label>Medecin</label>
+                        <select class="form-input">
+                            <option value="">Selectionner...</option>
+                            <option value="dr-khelifa">Dr. Khelifa - Cardiologie</option>
+                            <option value="dr-amrani">Dr. Amrani - Pediatrie</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Heure</label>
+                            <select class="form-input">
+                                <option value="">Selectionner...</option>
+                                <option>09:00</option>
+                                <option>09:30</option>
+                                <option>10:00</option>
+                                <option>10:30</option>
+                                <option>11:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select class="form-input">
+                            <option value="consultation">Consultation</option>
+                            <option value="followup">Suivi</option>
+                            <option value="teleconsult">Teleconsultation</option>
+                            <option value="urgent">Urgence</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea class="form-input" rows="3" placeholder="Notes..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('newAppointmentModal')">Annuler</button>
+                <button class="btn btn-primary" onclick="saveNewAppointment()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"></div>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Initialize
+        const today = new Date();
+        document.getElementById('selectedDate').value = today.toISOString().split('T')[0];
+        updateDateDisplay();
+
+        // Sidebar toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        function updateDateDisplay() {
+            const date = new Date(document.getElementById('selectedDate').value);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const isToday = date.toDateString() === new Date().toDateString();
+            document.getElementById('dateDisplay').textContent = 
+                (isToday ? "Aujourd'hui, " : "") + date.toLocaleDateString('fr-FR', options);
+        }
+
+        function changeDate() {
+            updateDateDisplay();
+        }
+
+        function previousDay() {
+            const dateInput = document.getElementById('selectedDate');
+            const date = new Date(dateInput.value);
+            date.setDate(date.getDate() - 1);
+            dateInput.value = date.toISOString().split('T')[0];
+            updateDateDisplay();
+        }
+
+        function nextDay() {
+            const dateInput = document.getElementById('selectedDate');
+            const date = new Date(dateInput.value);
+            date.setDate(date.getDate() + 1);
+            dateInput.value = date.toISOString().split('T')[0];
+            updateDateDisplay();
+        }
+
+        function goToToday() {
+            document.getElementById('selectedDate').value = new Date().toISOString().split('T')[0];
+            updateDateDisplay();
+        }
+
+        function setView(view) {
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-view="${view}"]`).classList.add('active');
+            
+            document.getElementById('listView').classList.toggle('hidden', view !== 'list');
+            document.getElementById('calendarView').classList.toggle('hidden', view !== 'calendar');
+        }
+
+        function openNewAppointmentModal() {
+            document.getElementById('newAppointmentModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function saveNewAppointment() {
+            showToast('Rendez-vous enregistre', 'success');
+            closeModal('newAppointmentModal');
+        }
+
+        function viewAppointment(id) {
+            showToast('Affichage des details...', 'info');
+        }
+
+        function editAppointment(id) {
+            showToast('Mode edition', 'info');
+        }
+
+        function confirmAppointment(id) {
+            showToast('Rendez-vous confirme', 'success');
+        }
+
+        function cancelAppointment(id) {
+            if (confirm('Voulez-vous vraiment annuler ce rendez-vous?')) {
+                showToast('Rendez-vous annule', 'warning');
+            }
+        }
+
+        function restoreAppointment(id) {
+            showToast('Rendez-vous restaure', 'success');
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('.toast-message').textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) this.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

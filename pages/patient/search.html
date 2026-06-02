@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Recherche - Sahti</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/patient.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <button class="btn-icon" onclick="history.back()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <h1 class="header-title">Recherche</h1>
+            <button class="btn-icon" id="filterBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="21" x2="4" y2="14"/>
+                    <line x1="4" y1="10" x2="4" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12" y2="3"/>
+                    <line x1="20" y1="21" x2="20" y2="16"/>
+                    <line x1="20" y1="12" x2="20" y2="3"/>
+                    <line x1="1" y1="14" x2="7" y2="14"/>
+                    <line x1="9" y1="8" x2="15" y2="8"/>
+                    <line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section" style="padding: 0 1rem 1rem;">
+            <div class="search-bar">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Rechercher un medecin, specialite..." id="searchInput" autofocus>
+                <button class="btn-icon search-clear" id="clearSearch" style="display: none;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-pills" style="padding: 0 1rem 1rem;">
+            <button class="filter-pill active" data-filter="all">Tous</button>
+            <button class="filter-pill" data-filter="doctors">Medecins</button>
+            <button class="filter-pill" data-filter="specialties">Specialites</button>
+            <button class="filter-pill" data-filter="clinics">Cliniques</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Recent Searches -->
+            <section class="section" id="recentSearches">
+                <div class="section-header">
+                    <h2 class="section-title">Recherches recentes</h2>
+                    <button class="btn-text" id="clearRecent">Effacer</button>
+                </div>
+                <div class="recent-list">
+                    <a href="#" class="recent-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Dr. Ahmed Benali</span>
+                    </a>
+                    <a href="#" class="recent-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Cardiologie</span>
+                    </a>
+                    <a href="#" class="recent-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Clinique El Azhar</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Popular Searches -->
+            <section class="section" id="popularSearches">
+                <h2 class="section-title">Recherches populaires</h2>
+                <div class="popular-tags">
+                    <a href="doctors.html?specialty=generale" class="popular-tag">Medecin generaliste</a>
+                    <a href="doctors.html?specialty=dentiste" class="popular-tag">Dentiste</a>
+                    <a href="doctors.html?specialty=pediatrie" class="popular-tag">Pediatre</a>
+                    <a href="doctors.html?specialty=dermatologie" class="popular-tag">Dermatologue</a>
+                    <a href="doctors.html?specialty=ophtalmologie" class="popular-tag">Ophtalmologue</a>
+                    <a href="doctors.html?specialty=gynecologie" class="popular-tag">Gynecologue</a>
+                </div>
+            </section>
+
+            <!-- Search Results (hidden by default) -->
+            <section class="section" id="searchResults" style="display: none;">
+                <h2 class="section-title">Resultats</h2>
+                <div class="results-list" id="resultsList">
+                    <!-- Results will be populated here -->
+                </div>
+            </section>
+
+            <!-- No Results -->
+            <div class="empty-state" id="noResults" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <h3>Aucun resultat</h3>
+                <p>Essayez avec d'autres termes de recherche</p>
+            </div>
+        </main>
+
+        <!-- Filter Modal -->
+        <div class="modal" id="filterModal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Filtres</h2>
+                    <button class="btn-icon modal-close">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Wilaya -->
+                    <div class="filter-group">
+                        <label class="filter-label">Wilaya</label>
+                        <select class="form-select" id="filterWilaya">
+                            <option value="">Toutes les wilayas</option>
+                            <option value="alger">Alger</option>
+                            <option value="oran">Oran</option>
+                            <option value="constantine">Constantine</option>
+                            <option value="annaba">Annaba</option>
+                            <option value="blida">Blida</option>
+                        </select>
+                    </div>
+
+                    <!-- Disponibilite -->
+                    <div class="filter-group">
+                        <label class="filter-label">Disponibilite</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="availableToday">
+                                <span class="checkmark"></span>
+                                <span>Disponible aujourd'hui</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="teleconsult">
+                                <span class="checkmark"></span>
+                                <span>Teleconsultation</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Genre -->
+                    <div class="filter-group">
+                        <label class="filter-label">Genre du medecin</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="gender" value="all" checked>
+                                <span class="radio-mark"></span>
+                                <span>Tous</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gender" value="male">
+                                <span class="radio-mark"></span>
+                                <span>Homme</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gender" value="female">
+                                <span class="radio-mark"></span>
+                                <span>Femme</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Prix -->
+                    <div class="filter-group">
+                        <label class="filter-label">Prix de consultation</label>
+                        <div class="price-range">
+                            <input type="range" min="500" max="5000" value="3000" class="range-input" id="priceRange">
+                            <div class="price-values">
+                                <span>500 DA</span>
+                                <span id="priceValue">3000 DA</span>
+                                <span>5000 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="resetFilters">Reinitialiser</button>
+                    <button class="btn btn-primary" id="applyFilters">Appliquer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Mock data for search
+        const mockData = {
+            doctors: [
+                { type: 'doctor', name: 'Dr. Ahmed Benali', specialty: 'Cardiologue', location: 'Alger', rating: 4.8 },
+                { type: 'doctor', name: 'Dr. Fatima Zohra', specialty: 'Pediatre', location: 'Oran', rating: 4.9 },
+                { type: 'doctor', name: 'Dr. Karim Mesbah', specialty: 'Dermatologue', location: 'Constantine', rating: 4.7 },
+                { type: 'doctor', name: 'Dr. Amina Bouzid', specialty: 'Gynecologue', location: 'Alger', rating: 4.8 },
+                { type: 'doctor', name: 'Dr. Youcef Hadj', specialty: 'Ophtalmologue', location: 'Blida', rating: 4.6 },
+            ],
+            specialties: [
+                { type: 'specialty', name: 'Cardiologie', count: 24 },
+                { type: 'specialty', name: 'Pediatrie', count: 31 },
+                { type: 'specialty', name: 'Dermatologie', count: 18 },
+                { type: 'specialty', name: 'Gynecologie', count: 22 },
+            ],
+            clinics: [
+                { type: 'clinic', name: 'Clinique El Azhar', location: 'Alger', doctors: 15 },
+                { type: 'clinic', name: 'Hopital Mustapha', location: 'Alger', doctors: 45 },
+            ]
+        };
+
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        const recentSearches = document.getElementById('recentSearches');
+        const popularSearches = document.getElementById('popularSearches');
+        const searchResults = document.getElementById('searchResults');
+        const resultsList = document.getElementById('resultsList');
+        const noResults = document.getElementById('noResults');
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const filterBtn = document.getElementById('filterBtn');
+        const filterModal = document.getElementById('filterModal');
+        const priceRange = document.getElementById('priceRange');
+        const priceValue = document.getElementById('priceValue');
+
+        let currentFilter = 'all';
+
+        // Search input handler
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.trim().toLowerCase();
+            
+            if (query.length > 0) {
+                clearSearch.style.display = 'flex';
+                recentSearches.style.display = 'none';
+                popularSearches.style.display = 'none';
+                performSearch(query);
+            } else {
+                clearSearch.style.display = 'none';
+                recentSearches.style.display = 'block';
+                popularSearches.style.display = 'block';
+                searchResults.style.display = 'none';
+                noResults.style.display = 'none';
+            }
+        });
+
+        // Clear search
+        clearSearch.addEventListener('click', function() {
+            searchInput.value = '';
+            clearSearch.style.display = 'none';
+            recentSearches.style.display = 'block';
+            popularSearches.style.display = 'block';
+            searchResults.style.display = 'none';
+            noResults.style.display = 'none';
+            searchInput.focus();
+        });
+
+        // Filter pills
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', function() {
+                filterPills.forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                
+                if (searchInput.value.trim().length > 0) {
+                    performSearch(searchInput.value.trim().toLowerCase());
+                }
+            });
+        });
+
+        // Perform search
+        function performSearch(query) {
+            let results = [];
+            
+            if (currentFilter === 'all' || currentFilter === 'doctors') {
+                results = results.concat(mockData.doctors.filter(d => 
+                    d.name.toLowerCase().includes(query) || 
+                    d.specialty.toLowerCase().includes(query)
+                ));
+            }
+            
+            if (currentFilter === 'all' || currentFilter === 'specialties') {
+                results = results.concat(mockData.specialties.filter(s => 
+                    s.name.toLowerCase().includes(query)
+                ));
+            }
+            
+            if (currentFilter === 'all' || currentFilter === 'clinics') {
+                results = results.concat(mockData.clinics.filter(c => 
+                    c.name.toLowerCase().includes(query)
+                ));
+            }
+
+            displayResults(results);
+        }
+
+        // Display results
+        function displayResults(results) {
+            if (results.length === 0) {
+                searchResults.style.display = 'none';
+                noResults.style.display = 'flex';
+                return;
+            }
+
+            noResults.style.display = 'none';
+            searchResults.style.display = 'block';
+            
+            resultsList.innerHTML = results.map(item => {
+                if (item.type === 'doctor') {
+                    return `
+                        <a href="doctor-profile.html" class="result-item">
+                            <div class="result-avatar">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div class="result-info">
+                                <h4>${item.name}</h4>
+                                <p>${item.specialty} - ${item.location}</p>
+                            </div>
+                            <div class="result-rating">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                                <span>${item.rating}</span>
+                            </div>
+                        </a>
+                    `;
+                } else if (item.type === 'specialty') {
+                    return `
+                        <a href="doctors.html?specialty=${item.name.toLowerCase()}" class="result-item">
+                            <div class="result-avatar specialty-avatar">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <div class="result-info">
+                                <h4>${item.name}</h4>
+                                <p>${item.count} medecins disponibles</p>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+                    `;
+                } else {
+                    return `
+                        <a href="#" class="result-item">
+                            <div class="result-avatar clinic-avatar">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+                                </svg>
+                            </div>
+                            <div class="result-info">
+                                <h4>${item.name}</h4>
+                                <p>${item.location} - ${item.doctors} medecins</p>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+                    `;
+                }
+            }).join('');
+        }
+
+        // Filter modal
+        filterBtn.addEventListener('click', () => filterModal.classList.add('active'));
+        filterModal.querySelector('.modal-overlay').addEventListener('click', () => filterModal.classList.remove('active'));
+        filterModal.querySelector('.modal-close').addEventListener('click', () => filterModal.classList.remove('active'));
+
+        // Price range
+        priceRange.addEventListener('input', function() {
+            priceValue.textContent = this.value + ' DA';
+        });
+
+        // Clear recent searches
+        document.getElementById('clearRecent').addEventListener('click', function() {
+            document.querySelector('.recent-list').innerHTML = '<p class="text-muted">Aucune recherche recente</p>';
+        });
+
+        // Apply filters
+        document.getElementById('applyFilters').addEventListener('click', function() {
+            filterModal.classList.remove('active');
+            if (searchInput.value.trim().length > 0) {
+                performSearch(searchInput.value.trim().toLowerCase());
+            }
+        });
+
+        // Reset filters
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            document.getElementById('filterWilaya').value = '';
+            document.getElementById('availableToday').checked = false;
+            document.getElementById('teleconsult').checked = false;
+            document.querySelector('input[name="gender"][value="all"]').checked = true;
+            priceRange.value = 3000;
+            priceValue.textContent = '3000 DA';
+        });
+    </script>
+</body>
+</html>

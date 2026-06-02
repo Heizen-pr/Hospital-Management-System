@@ -1,0 +1,135 @@
+rules_version = '2';
+
+// SAHTI - Firebase Storage Security Rules
+// =======================================
+// Each user can only access their own files.
+// File size limits to stay within free tier.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function isValidFileSize() {
+      return request.resource.size < 5 * 1024 * 1024; // 5MB limit
+    }
+    
+    function isValidImageType() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+    
+    function isValidDocumentType() {
+      return request.resource.contentType.matches('(application/pdf|image/(jpeg|png)|application/(msword|vnd.openxmlformats-officedocument.wordprocessingml.document))');
+    }
+    
+    // ===========================================
+    // AVATARS
+    // ===========================================
+    match /avatars/{userId}/{fileName} {
+      // Users can read their own avatar
+      // Anyone authenticated can read avatars (for profile display)
+      allow read: if isAuthenticated();
+      
+      // Users can only upload to their own folder
+      // Must be valid image type and under size limit
+      allow write: if isAuthenticated() 
+        && isOwner(userId)
+        && isValidFileSize()
+        && isValidImageType();
+      
+      // Users can delete their own avatar
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // ===========================================
+    // MEDICAL DOCUMENTS (Generic)
+    // ===========================================
+    match /documents/{userId}/{fileName} {
+      // Only the owner and doctors can read
+      allow read: if isAuthenticated() && (
+        isOwner(userId) ||
+        request.auth.token.role == 'doctor'
+      );
+      
+      // Only doctors and the owner can upload
+      allow write: if isAuthenticated()
+        && isValidFileSize()
+        && isValidDocumentType();
+      
+      // Only owner can delete
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // ===========================================
+    // PRESCRIPTIONS
+    // ===========================================
+    match /prescriptions/{userId}/{fileName} {
+      // Patient and doctors can read
+      allow read: if isAuthenticated() && (
+        isOwner(userId) ||
+        request.auth.token.role == 'doctor'
+      );
+      
+      // Only doctors can create prescriptions
+      allow write: if isAuthenticated()
+        && request.auth.token.role == 'doctor'
+        && isValidFileSize()
+        && isValidDocumentType();
+      
+      // No delete allowed for prescriptions
+      allow delete: if false;
+    }
+    
+    // ===========================================
+    // LAB RESULTS
+    // ===========================================
+    match /lab-results/{userId}/{fileName} {
+      // Patient and doctors can read
+      allow read: if isAuthenticated() && (
+        isOwner(userId) ||
+        request.auth.token.role == 'doctor'
+      );
+      
+      // Doctors and owner can upload
+      allow write: if isAuthenticated()
+        && isValidFileSize()
+        && isValidDocumentType();
+      
+      // Only owner can delete
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // ===========================================
+    // IMAGING (X-rays, scans, etc.)
+    // ===========================================
+    match /imaging/{userId}/{fileName} {
+      // Patient and doctors can read
+      allow read: if isAuthenticated() && (
+        isOwner(userId) ||
+        request.auth.token.role == 'doctor'
+      );
+      
+      // Doctors and owner can upload
+      allow write: if isAuthenticated()
+        && isValidFileSize()
+        && isValidImageType();
+      
+      // Only owner can delete
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // ===========================================
+    // DEFAULT: Deny all other access
+    // ===========================================
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

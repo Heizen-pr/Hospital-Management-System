@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1565C0">
+    <title>Sahti - Mes Rendez-vous</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/patient.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="patient-layout appointments-page">
+        <!-- Header -->
+        <header class="navbar">
+            <div class="navbar-brand">
+                <h1 class="navbar-title">Mes Rendez-vous</h1>
+            </div>
+            <div class="navbar-actions">
+                <button class="btn-icon" onclick="window.location.href='search.html'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="appointments-tabs">
+            <div class="tabs">
+                <button class="tab active" data-tab="upcoming">A venir</button>
+                <button class="tab" data-tab="pending">En attente</button>
+                <button class="tab" data-tab="completed">Termines</button>
+            </div>
+        </div>
+
+        <!-- Appointments List -->
+        <main class="appointments-list" id="appointmentsList">
+            <!-- Upcoming Appointments -->
+            <div class="tab-content active" id="upcoming-content">
+                <!-- Today -->
+                <div class="date-group">
+                    <h3 class="date-group-title">Aujourd'hui</h3>
+                    <div class="appointment-card-enhanced">
+                        <div class="card-header">
+                            <div class="date-info">
+                                <span class="date">Mer, 15 Jan</span>
+                                <span class="time">14:30 - 15:00</span>
+                            </div>
+                            <span class="badge badge-primary">Confirme</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="doctor-row">
+                                <div class="avatar avatar-placeholder" style="background: var(--primary-bg); color: var(--primary);">KB</div>
+                                <div class="info">
+                                    <p class="name">Dr. Karim Benali</p>
+                                    <p class="specialty">Cardiologue - Consultation</p>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-outline btn-sm" onclick="cancelAppointment(1)">Annuler</button>
+                                <button class="btn btn-primary btn-sm" onclick="joinWaitingRoom(1)">Rejoindre</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tomorrow -->
+                <div class="date-group">
+                    <h3 class="date-group-title">Demain</h3>
+                    <div class="appointment-card-enhanced">
+                        <div class="card-header">
+                            <div class="date-info">
+                                <span class="date">Jeu, 16 Jan</span>
+                                <span class="time">10:00 - 10:30</span>
+                            </div>
+                            <span class="badge badge-primary">Confirme</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="doctor-row">
+                                <div class="avatar avatar-placeholder" style="background: var(--secondary-bg); color: var(--secondary-dark);">SM</div>
+                                <div class="info">
+                                    <p class="name">Dr. Sara Mansouri</p>
+                                    <p class="specialty">Dermatologue - Suivi</p>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-outline btn-sm" onclick="rescheduleAppointment(2)">Reporter</button>
+                                <button class="btn btn-ghost btn-sm" onclick="viewDetails(2)">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- This Week -->
+                <div class="date-group">
+                    <h3 class="date-group-title">Cette semaine</h3>
+                    <div class="appointment-card-enhanced">
+                        <div class="card-header">
+                            <div class="date-info">
+                                <span class="date">Sam, 18 Jan</span>
+                                <span class="time">09:00 - 09:30</span>
+                            </div>
+                            <span class="badge badge-primary">Confirme</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="doctor-row">
+                                <div class="avatar avatar-placeholder" style="background: #E8F5E9; color: #43A047;">YB</div>
+                                <div class="info">
+                                    <p class="name">Dr. Youcef Boudiaf</p>
+                                    <p class="specialty">Generaliste - Check-up</p>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-outline btn-sm" onclick="rescheduleAppointment(3)">Reporter</button>
+                                <button class="btn btn-ghost btn-sm" onclick="viewDetails(3)">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Appointments -->
+            <div class="tab-content" id="pending-content" style="display: none;">
+                <div class="appointment-card-enhanced pending">
+                    <div class="card-header">
+                        <div class="date-info">
+                            <span class="date">Lun, 20 Jan</span>
+                            <span class="time">11:00 - 11:30</span>
+                        </div>
+                        <span class="badge badge-warning">En attente</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="doctor-row">
+                            <div class="avatar avatar-placeholder" style="background: #FCE4EC; color: #EC407A;">FA</div>
+                            <div class="info">
+                                <p class="name">Dr. Fatima Amrani</p>
+                                <p class="specialty">Gynecologie - Premiere visite</p>
+                            </div>
+                        </div>
+                        <p class="pending-notice">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12,6 12,12 16,14"/>
+                            </svg>
+                            En attente de confirmation du medecin
+                        </p>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-sm" onclick="cancelAppointment(4)">Annuler</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Appointments -->
+            <div class="tab-content" id="completed-content" style="display: none;">
+                <div class="appointment-card-enhanced completed">
+                    <div class="card-header">
+                        <div class="date-info">
+                            <span class="date">Lun, 6 Jan</span>
+                            <span class="time">15:00 - 15:30</span>
+                        </div>
+                        <span class="badge badge-success">Termine</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="doctor-row">
+                            <div class="avatar avatar-placeholder" style="background: var(--primary-bg); color: var(--primary);">KB</div>
+                            <div class="info">
+                                <p class="name">Dr. Karim Benali</p>
+                                <p class="specialty">Cardiologue - Consultation</p>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-sm" onclick="viewPrescription(5)">Ordonnance</button>
+                            <button class="btn btn-primary btn-sm" onclick="rebookAppointment(5)">Reprendre RDV</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="appointment-card-enhanced completed">
+                    <div class="card-header">
+                        <div class="date-info">
+                            <span class="date">Ven, 3 Jan</span>
+                            <span class="time">09:30 - 10:00</span>
+                        </div>
+                        <span class="badge badge-success">Termine</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="doctor-row">
+                            <div class="avatar avatar-placeholder" style="background: #E8EAF6; color: #5C6BC0;">AB</div>
+                            <div class="info">
+                                <p class="name">Dr. Ahmed Bouzid</p>
+                                <p class="specialty">Neurologue - Suivi</p>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-sm" onclick="viewPrescription(6)">Ordonnance</button>
+                            <button class="btn btn-primary btn-sm" onclick="rebookAppointment(6)">Reprendre RDV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    <polyline points="9,22 9,12 15,12 15,22"/>
+                </svg>
+                <span>Accueil</span>
+            </a>
+            <a href="appointments.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>RDV</span>
+            </a>
+            <a href="doctors.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                <span>Medecins</span>
+            </a>
+            <a href="documents.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10,9 9,9 8,9"/>
+                </svg>
+                <span>Documents</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Cancel Modal -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal" id="cancelModal">
+        <div class="modal-header">
+            <h3 class="modal-title">Annuler le rendez-vous</h3>
+            <button class="modal-close" onclick="closeModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                Etes-vous sur de vouloir annuler ce rendez-vous ? Cette action est irreversible.
+            </p>
+            <div class="form-group">
+                <label class="form-label">Motif d'annulation (optionnel)</label>
+                <textarea class="form-input form-textarea" placeholder="Indiquez le motif..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal()">Retour</button>
+            <button class="btn btn-danger" onclick="confirmCancel()">Confirmer l'annulation</button>
+        </div>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update tab styles
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update content
+                const tabName = this.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.style.display = 'none';
+                });
+                document.getElementById(tabName + '-content').style.display = 'block';
+            });
+        });
+
+        // Modal functions
+        function closeModal() {
+            document.getElementById('modalBackdrop').classList.remove('show');
+            document.getElementById('cancelModal').classList.remove('show');
+        }
+
+        function cancelAppointment(id) {
+            document.getElementById('modalBackdrop').classList.add('show');
+            document.getElementById('cancelModal').classList.add('show');
+        }
+
+        function confirmCancel() {
+            closeModal();
+            UI.toast('Rendez-vous annule avec succes', 'success');
+        }
+
+        function joinWaitingRoom(id) {
+            window.location.href = 'waiting-room.html?appointment=' + id;
+        }
+
+        function rescheduleAppointment(id) {
+            window.location.href = 'book-appointment.html?reschedule=' + id;
+        }
+
+        function viewDetails(id) {
+            UI.toast('Details du rendez-vous', 'info');
+        }
+
+        function viewPrescription(id) {
+            window.location.href = 'documents.html?prescription=' + id;
+        }
+
+        function rebookAppointment(id) {
+            window.location.href = 'doctor-profile.html?rebook=' + id;
+        }
+
+        // Click on backdrop to close modal
+        document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+    </script>
+    <style>
+        .date-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .date-group-title {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+            padding-left: var(--spacing-xs);
+        }
+        
+        .pending-notice {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: var(--font-size-xs);
+            color: var(--warning);
+            margin-bottom: var(--spacing-md);
+        }
+    </style>
+</body>
+</html>

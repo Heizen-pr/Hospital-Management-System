@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahti - Salle d'Attente</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/secretaire.css">
+</head>
+<body>
+    <div class="app-container secretaire-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>Sahti</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Tableau de Bord</span>
+                </a>
+                <a href="appointments.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Rendez-vous</span>
+                </a>
+                <a href="waiting-room.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Salle d'attente</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Patients</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../../index.html" class="nav-item logout">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Deconnexion</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <h1>Salle d'Attente</h1>
+                </div>
+                <div class="header-right">
+                    <div class="live-indicator">
+                        <span class="pulse"></span>
+                        <span>En direct</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Waiting Room Content -->
+            <div class="waiting-room-content">
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-number">12</span>
+                        <span class="stat-text">En attente</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2</span>
+                        <span class="stat-text">En consultation</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">~25 min</span>
+                        <span class="stat-text">Temps moyen</span>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" placeholder="Rechercher un patient..." id="searchPatient">
+                    </div>
+                    <select class="filter-select" id="filterDoctor">
+                        <option value="all">Tous les medecins</option>
+                        <option value="dr-khelifa">Dr. Khelifa</option>
+                        <option value="dr-amrani">Dr. Amrani</option>
+                        <option value="dr-belaid">Dr. Belaid</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="addToWaitingList()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                        Ajouter
+                    </button>
+                </div>
+
+                <!-- Currently Being Seen -->
+                <div class="section-card">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        En Consultation
+                    </h3>
+                    <div class="consultation-cards">
+                        <div class="consultation-card">
+                            <div class="patient-avatar">
+                                <span>AB</span>
+                            </div>
+                            <div class="patient-details">
+                                <h4>Ahmed Benali</h4>
+                                <p>Dr. Khelifa - Cardiologie</p>
+                                <span class="consultation-time">Debut: 09:05 (15 min)</span>
+                            </div>
+                            <button class="btn btn-success btn-sm" onclick="endConsultation(1)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Terminer
+                            </button>
+                        </div>
+                        <div class="consultation-card">
+                            <div class="patient-avatar">
+                                <span>LM</span>
+                            </div>
+                            <div class="patient-details">
+                                <h4>Leila Mebarki</h4>
+                                <p>Dr. Amrani - Pediatrie</p>
+                                <span class="consultation-time">Debut: 09:00 (20 min)</span>
+                            </div>
+                            <button class="btn btn-success btn-sm" onclick="endConsultation(2)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Terminer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Waiting List -->
+                <div class="section-card">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        File d'Attente
+                    </h3>
+                    <div class="waiting-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Position</th>
+                                    <th>Patient</th>
+                                    <th>Medecin</th>
+                                    <th>Heure RDV</th>
+                                    <th>Attente</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="waitingTableBody">
+                                <tr class="next-patient">
+                                    <td><span class="position-badge">1</span></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">FZ</div>
+                                            <span>Fatima Zohra</span>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td>09:15</td>
+                                    <td><span class="wait-badge short">5 min</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action call" onclick="callPatient(1)" title="Appeler">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action start" onclick="startConsultation(1)" title="Demarrer">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelPatient(1)" title="Annuler">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="position-badge">2</span></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">KM</div>
+                                            <span>Karim Mansouri</span>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td>09:30</td>
+                                    <td><span class="wait-badge medium">20 min</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action call" onclick="callPatient(2)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action start" onclick="startConsultation(2)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelPatient(2)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="position-badge">3</span></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">AB</div>
+                                            <span>Amira Bouzid</span>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td>09:45</td>
+                                    <td><span class="wait-badge medium">35 min</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action call" onclick="callPatient(3)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action start" onclick="startConsultation(3)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelPatient(3)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="position-badge">4</span></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">YH</div>
+                                            <span>Youcef Hadj</span>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Khelifa</td>
+                                    <td>10:00</td>
+                                    <td><span class="wait-badge long">50 min</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action call" onclick="callPatient(4)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action start" onclick="startConsultation(4)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelPatient(4)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="position-badge">5</span></td>
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar-sm">SB</div>
+                                            <span>Sara Boumediene</span>
+                                        </div>
+                                    </td>
+                                    <td>Dr. Amrani</td>
+                                    <td>10:00</td>
+                                    <td><span class="wait-badge short">10 min</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action call" onclick="callPatient(5)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action start" onclick="startConsultation(5)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                                </svg>
+                                            </button>
+                                            <button class="btn-action cancel" onclick="cancelPatient(5)">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add to Waiting List Modal -->
+    <div class="modal" id="addWaitingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ajouter a la file d'attente</h3>
+                <button class="modal-close" onclick="closeModal('addWaitingModal')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addWaitingForm">
+                    <div class="form-group">
+                        <label>Patient avec RDV</label>
+                        <select class="form-input" id="scheduledPatient">
+                            <option value="">Selectionner un patient...</option>
+                            <option value="1">10:15 - Nadia Cherif (Dr. Khelifa)</option>
+                            <option value="2">10:30 - Omar Taleb (Dr. Khelifa)</option>
+                            <option value="3">10:30 - Yasmine Hadj (Dr. Amrani)</option>
+                        </select>
+                    </div>
+                    <div class="divider-text">ou</div>
+                    <div class="form-group">
+                        <label>Patient sans RDV (urgence)</label>
+                        <input type="text" class="form-input" id="walkInPatient" placeholder="Nom du patient">
+                    </div>
+                    <div class="form-group">
+                        <label>Medecin</label>
+                        <select class="form-input" id="walkInDoctor">
+                            <option value="">Selectionner...</option>
+                            <option value="dr-khelifa">Dr. Khelifa</option>
+                            <option value="dr-amrani">Dr. Amrani</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Priorite</label>
+                        <select class="form-input" id="priority">
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('addWaitingModal')">Annuler</button>
+                <button class="btn btn-primary" onclick="confirmAddToWaiting()">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"></div>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Sidebar toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        function addToWaitingList() {
+            document.getElementById('addWaitingModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function confirmAddToWaiting() {
+            showToast('Patient ajoute a la file d\'attente', 'success');
+            closeModal('addWaitingModal');
+        }
+
+        function callPatient(id) {
+            showToast('Patient appele', 'info');
+        }
+
+        function startConsultation(id) {
+            showToast('Consultation demarree', 'success');
+        }
+
+        function endConsultation(id) {
+            showToast('Consultation terminee', 'success');
+        }
+
+        function cancelPatient(id) {
+            if (confirm('Voulez-vous vraiment retirer ce patient de la file d\'attente?')) {
+                showToast('Patient retire de la file', 'warning');
+            }
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('.toast-message').textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Search filter
+        document.getElementById('searchPatient').addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#waitingTableBody tr');
+            rows.forEach(row => {
+                const name = row.querySelector('.patient-cell span').textContent.toLowerCase();
+                row.style.display = name.includes(search) ? '' : 'none';
+            });
+        });
+
+        // Doctor filter
+        document.getElementById('filterDoctor').addEventListener('change', function(e) {
+            const doctor = e.target.value;
+            const rows = document.querySelectorAll('#waitingTableBody tr');
+            rows.forEach(row => {
+                if (doctor === 'all') {
+                    row.style.display = '';
+                } else {
+                    const rowDoctor = row.cells[2].textContent.toLowerCase().replace('dr. ', 'dr-');
+                    row.style.display = rowDoctor === doctor ? '' : 'none';
+                }
+            });
+        });
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
